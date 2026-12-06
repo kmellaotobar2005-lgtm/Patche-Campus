@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Patche conectado: web y app</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>:root{--bg:#EFE9FB;--card:#fff;--ink:#14101c;--mut:#5b5368;--pri:#6B3A8F;--soft:#D4BEE4;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#231c36;--card:#33294d;--ink:#f3eefc;--mut:#cbbfe0;--pri:#c9a6ef;--soft:#4a3d68;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.45 Montserrat,system-ui,sans-serif;padding:12px 14px 24px}
+h1{font-size:22px;margin:4px 0}p{margin:4px 0;color:var(--mut)}.bar{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+button{background:var(--pri);color:#fff;border:0;border-radius:999px;padding:10px 18px;font:700 14px Montserrat,sans-serif;cursor:pointer}button.g{background:var(--soft);color:var(--pri)}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:16px;align-items:start}.box{background:var(--card);border-radius:16px;padding:8px;border:1px solid #0002}
+.lbl{font-weight:700;margin:2px 6px 6px;font-size:13px;color:var(--pri)}iframe{width:100%;border:0;border-radius:10px;background:#fff;display:block}#fw{height:780px}#fa{height:780px;border-radius:26px}
+.phone{border:8px solid #1d1a2b;border-radius:38px;overflow:hidden}.steps{margin-top:14px;background:var(--card);border-radius:16px;padding:12px 16px;border:1px solid #0002}.steps ol{margin:6px 0 0 18px;padding:0}.steps li{margin:3px 0}
+.tabs{display:none;gap:8px;margin-bottom:8px}@media (max-width:980px){.wrap{grid-template-columns:1fr}.tabs{display:flex}.box.hid{display:none}#fa{max-width:420px;margin:0 auto}}</style></head><body>
+<div class="bar"><div><h1>Patche conectado: web y app móvil</h1><p>Lo que haces en una se refleja en la otra: la sesión, las actividades y el semáforo de carga. <b>Simulación:</b> en esta demostración comparten el almacenamiento del navegador; en la versión real usarían una base de datos compartida.</p></div><div><button id="rs">Restablecer demostración</button></div></div>
+<div class="tabs"><button id="tw">Ver web</button><button class="g" id="ta">Ver app</button></div>
+<div class="wrap"><div class="box" id="bw"><div class="lbl">Patche Campus (web)</div><iframe id="fw" src="web.html" title="Patche Campus web"></iframe></div><div class="box" id="ba"><div class="lbl">Patche Móvil (app)</div><div class="phone"><iframe id="fa" src="app.html" title="Patche Móvil app"></iframe></div></div></div>
+<div class="steps"><b>Cómo probar la continuidad</b><ol><li>En la web, entra con <b>demo@inacapmail.cl</b> y <b>Demo1234</b>. La app abre la sesión sola, con la misma cuenta.</li><li>Agrega una actividad en la web (Carga Académica). Aparece en la app, en Home y en el Calendario, y cambia la carga de la semana.</li><li>En la app, marca una tarea como completada o elimínala. La web se actualiza: el calendario y el semáforo cambian.</li><li>Agrega una tarea en la app: aparece en el calendario de la web.</li><li>Cierra sesión en cualquiera de las dos: se cierra en la otra.</li></ol><p>Si algo queda raro, usa “Restablecer demostración”.</p></div>
+<script>
+const KEYS=['patche_web','patche_app','patche_acc','patche_sh_acts','patche_sh_sess'];
+function reload(){document.getElementById("fw").src="web.html";document.getElementById("fa").src="app.html"}
+
+document.getElementById('rs').onclick=()=>{KEYS.forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});reload()};
+const bw=document.getElementById('bw'),ba=document.getElementById('ba'),tw=document.getElementById('tw'),ta=document.getElementById('ta');
+function tab(w){ba.classList.toggle('hid',w);bw.classList.toggle('hid',!w);tw.className=w?'':'g';ta.className=w?'g':''}tw.onclick=()=>tab(true);ta.onclick=()=>tab(false);tab(true);
+addEventListener('resize',()=>{if(innerWidth>980){bw.classList.remove('hid');ba.classList.remove('hid')}else tab(tw.className==='')});
+</script></body></html>
